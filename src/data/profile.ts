@@ -1,6 +1,7 @@
 // All site content lives here. Edit this file to update the portfolio.
 
-const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const base = basePath;
 
 export const profile = {
   name: "Santhosh Annamalai",
@@ -57,7 +58,9 @@ export const experience = [
 ];
 
 // Selected systems from professional work. Add `href` to link a project.
+// A cover image at public/covers/<slug>.webp is picked up automatically.
 export const projects: {
+  slug: string;
   name: string;
   year: string;
   description: string;
@@ -65,6 +68,7 @@ export const projects: {
   href?: string;
 }[] = [
   {
+    slug: "agents",
     name: "Multi-Agent Learning Assistant",
     year: "2025",
     description:
@@ -72,6 +76,7 @@ export const projects: {
     stack: ["Claude Agent SDK", "AWS Bedrock", "SSE"],
   },
   {
+    slug: "rag",
     name: "Hybrid RAG & Evaluation",
     year: "2025",
     description:
@@ -79,6 +84,7 @@ export const projects: {
     stack: ["pgvector", "Amazon Titan", "RAGAS"],
   },
   {
+    slug: "multimodal",
     name: "Multimodal Assessment",
     year: "2025",
     description:
@@ -86,6 +92,7 @@ export const projects: {
     stack: ["Gemini", "MediaPipe", "Remotion"],
   },
   {
+    slug: "deploy",
     name: "One-Click Deployment Platform",
     year: "2024",
     description:
@@ -93,6 +100,7 @@ export const projects: {
     stack: ["Docker", "Claude Skills", "AWS"],
   },
   {
+    slug: "code-review",
     name: "AI Code Review Agent",
     year: "2024",
     description:
@@ -109,6 +117,13 @@ export const skills = [
   { group: "LLMOps", items: ["LiteLLM", "Langfuse", "OpenTelemetry", "Rate Limiting", "Cost Optimisation"] },
   { group: "Engineering", items: ["Python", "TypeScript", "SQL", "FastAPI", "Node.js", "Next.js", "React", "PostgreSQL", "Redis", "RabbitMQ"] },
   { group: "Cloud", items: ["AWS (Lambda, SQS, ECS, S3, Aurora)", "Docker", "GitHub Actions", "Vitest", "Playwright"] },
+];
+
+export const systemNotes = [
+  { title: "Orchestration", text: "An orchestrator delegates to specialised sub-agents through a ReAct tool-use loop, streaming every step to the UI." },
+  { title: "Context", text: "Long sessions are compacted at 75% of the context window, and prompts and tools are cached for an hour." },
+  { title: "Retrieval", text: "Vector and full-text search run side by side and are fused with Reciprocal Rank Fusion." },
+  { title: "Control", text: "Per-user budgets and rate limits at the gateway, and every model call traced end to end." },
 ];
 
 export const certifications = [
