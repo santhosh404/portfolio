@@ -71,7 +71,7 @@ export default function ProjectList({ items }: { items: ProjectItem[] }) {
             <div className="entry-meta">{p.year}</div>
             <div>
               {p.cover && (
-                <img className="entry-cover" src={p.cover} alt="" loading="lazy" decoding="async" width={1536} height={1024} />
+                <img className="entry-cover" src={p.cover} alt="" loading="lazy" decoding="async" width={1200} height={800} />
               )}
               <h3>
                 {p.name} {p.href && <span className="arrow">↗</span>}
